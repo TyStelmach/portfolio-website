@@ -117,3 +117,79 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: 4px 8px;
+  background: var(--page);
+
+  &:not(:focus) {
+    transform: translateY(-200%);
+  }
+}
+
+// Targets focused by script (skip link target, page reset) don't need a ring
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.prose {
+  margin-top: 24px;
+  counter-reset: figure;
+
+  > * {
+    margin: 16px 0 0;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > h2 {
+    margin-top: 36px;
+  }
+
+  > h3 {
+    margin-top: 24px;
+  }
+
+  ul,
+  ol {
+    padding-left: 20px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  th,
+  td {
+    padding: 4px 12px 4px 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+  }
+
+  th {
+    font: 400 var(--text-xs)/1.6 var(--mono);
+    color: var(--muted);
+  }
+
+  :not(pre) > code {
+    padding: 1px 4px;
+    background: var(--inline-code-bg);
+    font-size: var(--text-sm);
+  }
+
+  [data-footnotes] {
+    margin-top: 36px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    font-size: var(--text-sm);
+    color: var(--body-2);
+  }
+}

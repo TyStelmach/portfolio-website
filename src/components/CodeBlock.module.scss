@@ -1,0 +1,63 @@
+.block {
+  border: 1.2px solid var(--ink);
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  height: 24px;
+  padding-left: 8px;
+  border-bottom: 1px solid var(--ink);
+  font: 400 var(--text-xs)/24px var(--mono);
+  color: var(--muted);
+}
+
+.copy {
+  padding: 0 8px;
+  border: 0;
+  border-left: 1px solid var(--ink);
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline 2px var(--red);
+  text-underline-offset: 4px;
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-thickness: 4px;
+    }
+  }
+}
+
+.pre {
+  margin: 0;
+  padding: 8px 0;
+  overflow-x: auto;
+  font: 400 var(--text-sm)/1.55 var(--mono);
+
+  :global(.line) {
+    display: inline-block;
+    min-width: 100%;
+    padding-inline: 12px;
+  }
+
+  :global(.output) {
+    color: var(--muted);
+  }
+
+  // Terminal prompt is drawn here so it can't be selected or copied
+  :global(.prompt)::before {
+    content: '$ ' / '';
+    color: var(--red);
+    user-select: none;
+  }
+
+  :global(.add) {
+    background: #e6f4e6;
+  }
+
+  :global(.remove) {
+    background: #fbe8e8;
+  }
+}

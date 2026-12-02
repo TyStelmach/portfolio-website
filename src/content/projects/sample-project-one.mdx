@@ -1,0 +1,75 @@
+{/* SAMPLE: dummy content that shows every MDX feature. Replace it in the content step. */}
+
+{/* Diagrams live in exports: MDX strips indentation inside JSX props, which would shift the columns */}
+export const pipelineWide = `
+┌────────┐   ┌─────────┐   ┌────────────┐
+│ GitHub │──▶│ Jenkins │──▶│ Kubernetes │
+└────────┘   └─────────┘   └────────────┘
+`;
+
+export const pipelineNarrow = `
+┌────────────┐
+│ GitHub     │
+└─────┬──────┘
+      ▼
+┌────────────┐
+│ Jenkins    │
+└─────┬──────┘
+      ▼
+┌────────────┐
+│ Kubernetes │
+└────────────┘
+`;
+
+<Figure
+  lead
+  src="/images/sample.svg"
+  alt="Placeholder: a grey box labeled Sample screenshot"
+  width={1200}
+  height={675}
+  caption="The deploy view, with the rollout running."
+/>
+
+## Overview
+
+A sample write-up. Inline code looks like `kubectl rollout status`, and footnotes sit at the end.[^1]
+
+## Approach
+
+A titled code block:
+
+```ts title="alerts.ts"
+// Alert when a deploy runs longer than expected
+export const slowDeploy = (minutes: number): boolean => {
+  const limit = 15;
+  return minutes > limit;
+};
+```
+
+A terminal block. Copy takes only the commands, without the `$` or the output:
+
+```sh
+$ npm run build
+built in 640ms
+$ npm run deploy
+```
+
+A diff. Copy takes only the new version:
+
+```diff title="Jenkinsfile"
+ stage('Deploy') {
+-  sh 'kubectl apply -f k8s/'
++  sh 'helm upgrade --install app ./chart'
+ }
+```
+
+<Diagram label="Code moves from GitHub to Jenkins, then to Kubernetes." wide={pipelineWide} narrow={pipelineNarrow} />
+
+## Notes
+
+| Stage   | Time  |
+| ------- | ----- |
+| Build   | 2 min |
+| Deploy  | 4 min |
+
+[^1]: A sample footnote.

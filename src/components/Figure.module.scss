@@ -1,0 +1,36 @@
+.figure {
+  margin: 0;
+  counter-increment: figure;
+}
+
+.lead {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--red);
+    transform: translate(5px, 5px);
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1.2px solid var(--ink);
+  background: var(--page);
+}
+
+.caption {
+  margin-top: 8px;
+  font: 400 var(--text-xs)/1.6 var(--mono);
+  color: var(--muted);
+
+  &::before {
+    content: 'Fig. ' counter(figure) ' — ';
+  }
+}
