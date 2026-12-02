@@ -5,8 +5,8 @@ import styles from "./Sidebar.module.scss";
 
 const sections = [
   { to: '/work', label: 'Work' },
-  // { to: '/experience/hubspot', label: 'Experience' },
-  // { to: '/writing', label: 'Writing' },
+  { to: '/experience/hubspot', label: 'Experience' },
+  { to: '/writing', label: 'Writing' },
   { to: '/about', label: 'About' },
 ];
 
@@ -33,25 +33,15 @@ export const Sidebar = () => {
             ))}
           </ul>
         </nav>
-        <div className={styles.contact}>
-          <p className="label" id="contact-label">
-            Contact
+        <address className={styles.contact}>
+          <p>
+            Get in touch at <a href={`mailto:${sitemap.email}`}>{sitemap.email}</a>, or find me
+            on <a href={sitemap.github}>GitHub</a> and <a href={sitemap.linkedin}>LinkedIn</a>.
           </p>
-          <ul className={styles.links} aria-labelledby="contact-label">
-            <li>
-              <a href={`mailto:${sitemap.email}`}>{sitemap.email}</a>
-            </li>
-            <li>
-              <a href={sitemap.github}>GitHub</a>
-            </li>
-            <li>
-              <a href={sitemap.linkedin}>LinkedIn</a>
-            </li>
-            <li>
-              <NavLink to="/resume">Résumé</NavLink>
-            </li>
-          </ul>
-        </div>
+          <p>
+            Read my <Link to="/resume">résumé</Link>.
+          </p>
+        </address>
       </header>
       <footer className={styles.copyright}>
         <p>

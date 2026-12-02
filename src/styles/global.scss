@@ -60,9 +60,15 @@ pre {
 }
 
 a {
-  color: var(--red);
-  text-decoration: underline 1px;
-  text-underline-offset: 3px;
+  color: var(--ink);
+  text-decoration: underline 2px var(--red);
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 4px;
+  }
 }
 
 ::selection {
@@ -77,6 +83,7 @@ a {
 
 .lede {
   margin: 8px 0 0;
+  color: var(--body-2);
   font-size: var(--text-lg);
   line-height: 1.5;
 }
