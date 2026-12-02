@@ -66,28 +66,21 @@
 
   a[aria-current='page'] {
     color: var(--red);
-
-    &::before {
-      content: '› ' / '';
-    }
+    text-decoration: none;
   }
 }
 
-.nav a:not([aria-current='page']) {
-  color: var(--ink);
-}
+.contact {
+  font: 400 var(--text-sm)/24px var(--mono);
+  font-style: normal;
 
-.nav a {
-  text-decoration: none;
-
-  @media (width < $mobile) {
-    text-decoration: underline 1px;
-    text-underline-offset: 3px;
+  p {
+    margin: 0;
   }
-}
 
-.contact .links {
-  font: 400 var(--text-md)/24px var(--sans);
+  p + p {
+    margin-top: 12px;
+  }
 }
 
 .copyright {

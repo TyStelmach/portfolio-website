@@ -1,7 +1,6 @@
 .back {
   fill: var(--red);
   transform: translate(var(--offset, 3px), var(--offset, 3px));
-  transition: transform 150ms;
 }
 
 .front {
