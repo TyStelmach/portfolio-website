@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { Mdx, type MdxModule } from '../components/Mdx';
+import { Meta } from '../components/Meta';
 import { MetaRow } from '../components/MetaRow';
 import { PrevNext } from '../components/PrevNext';
 import { posts } from '../content/writing';
@@ -19,6 +20,7 @@ export const Post = () => {
 
   return (
     <article>
+      <Meta title={post.title} description={post.summary} />
       <p className="breadcrumb">
         <Link to="/writing">Writing</Link> / {post.title}
       </p>

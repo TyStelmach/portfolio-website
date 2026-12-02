@@ -77,5 +77,18 @@ export default defineConfig({
       }),
     },
     react(),
+    {
+      // Start downloading body text's font with the HTML instead of after the CSS arrives
+      name: 'preload-inter',
+      transformIndexHtml: {
+        order: 'post',
+        handler: (_html, { bundle }) => {
+          const font = Object.keys(bundle ?? {}).find((file) => /inter-latin-400-normal-.*\.woff2$/.test(file));
+          return font
+            ? [{ tag: 'link', attrs: { rel: 'preload', href: `/${font}`, as: 'font', type: 'font/woff2', crossorigin: '' } }]
+            : [];
+        },
+      },
+    },
   ],
 });
