@@ -12,6 +12,12 @@
   --sans: 'Inter', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
 
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 34px;
+
   color-scheme: light;
 }
 
@@ -25,7 +31,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font: 400 16px/1.6 var(--sans);
+  font: 400 var(--text-md)/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -37,13 +43,14 @@ h3 {
 }
 
 h1 {
-  font-size: 32px;
+  font-size: var(--text-xl);
   line-height: 1.2;
   letter-spacing: -0.8px;
 }
 
+h2,
 h3 {
-  font-size: 19px;
+  font-size: var(--text-lg);
   line-height: 1.4;
 }
 
@@ -66,4 +73,40 @@ a {
 :focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 2px;
+}
+
+.lede {
+  margin: 8px 0 0;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.label {
+  margin: 0 0 4px;
+  font: 400 var(--text-xs)/1.6 var(--mono);
+  color: var(--muted);
+}
+
+.breadcrumb {
+  margin: 0 0 16px;
+  font: 400 var(--text-xs)/1.6 var(--mono);
+  color: var(--muted);
+}
+
+.section {
+  margin-top: 36px;
+
+  > h2 {
+    margin-bottom: 12px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

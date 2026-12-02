@@ -1,28 +1,30 @@
 import { Route, Routes } from 'react-router-dom';
 import styles from './App.module.scss';
 import { Sidebar } from './components/Sidebar';
-
-// shortcut: one placeholder for every route, replaced by real pages in step 3
-const Placeholder = ({ title }: { title: string }) => (
-  <>
-    <h1>{title}</h1>
-    <p>TODO: {title} page</p>
-  </>
-);
+import { About } from './pages/About';
+import { Experience } from './pages/Experience';
+import { Home } from './pages/Home';
+import { NotFound } from './pages/NotFound';
+import { Post } from './pages/Post';
+import { Project } from './pages/Project';
+import { Resume } from './pages/Resume';
+import { Work } from './pages/Work';
+import { Writing } from './pages/Writing';
 
 export const App = () => (
-  <div className={styles.layout}>
+  <div className={styles.layout} id="top">
     <Sidebar />
     <main className={styles.main}>
       <Routes>
-        <Route path="/" element={<Placeholder title="Home" />} />
-        <Route path="/work" element={<Placeholder title="Work" />} />
-        <Route path="/work/:slug" element={<Placeholder title="Project" />} />
-        {/* <Route path="/writing" element={<Placeholder title="Writing" />} />
-        <Route path="/writing/:slug" element={<Placeholder title="Post" />} /> */}
-        <Route path="/about" element={<Placeholder title="About" />} />
-        <Route path="/resume" element={<Placeholder title="Résumé" />} />
-        <Route path="*" element={<Placeholder title="Not found" />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/work" element={<Work />} />
+        <Route path="/work/:slug" element={<Project />} />
+        <Route path="/experience/hubspot" element={<Experience />} />
+        <Route path="/writing" element={<Writing />} />
+        <Route path="/writing/:slug" element={<Post />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/resume" element={<Resume />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </main>
   </div>

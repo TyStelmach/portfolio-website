@@ -1,0 +1,36 @@
+@use '../styles/breakpoints' as *;
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+
+  @media (width < $mobile) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+.meta {
+  font: 400 var(--text-xs)/1.6 var(--mono);
+  color: var(--muted);
+}
+
+.title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.summary {
+  margin: 0;
+  color: var(--body-2);
+}

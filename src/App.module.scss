@@ -2,12 +2,19 @@
 
 .layout {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-columns: 192px minmax(0, 1fr);
   gap: 32px;
+  max-width: 992px;
+  margin-inline-start: clamp(0px, 100% - $wide, (100% - 992px) / 2);
   padding: 24px;
 
   @media (width < $mobile) {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media print {
+    display: block;
+    padding: 0;
   }
 }
 
