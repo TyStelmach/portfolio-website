@@ -16,19 +16,26 @@ export const App = () => {
   const { pathname } = useLocation();
   const shown = useRef(pathname);
 
-  // A new page opens at its top, and focus moves to its heading so screen readers announce it
+  // A new page starts like a fresh load: at the top, with the next Tab on the skip link
   useEffect(() => {
     window.scrollTo(0, 0);
     if (shown.current === pathname) return;
     shown.current = pathname;
-    const heading = document.querySelector<HTMLElement>('main h1');
-    heading?.setAttribute('tabindex', '-1');
-    heading?.focus({ preventScroll: true });
+    document.body.tabIndex = -1;
+    document.body.focus({ preventScroll: true });
   }, [pathname]);
 
   return (
     <>
-      <a href="#content" className="skip-link">
+      <a
+        href="#content"
+        className="skip-link"
+        onClick={(event) => {
+          // Move focus ourselves: a repeat jump to the same #content is ignored by some browsers
+          event.preventDefault();
+          document.getElementById('content')?.focus();
+        }}
+      >
         Skip to content
       </a>
       <div className={styles.layout} id="top">

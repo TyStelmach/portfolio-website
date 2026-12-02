@@ -131,7 +131,7 @@ a {
   }
 }
 
-// Targets focused by script (skip link, page heading) don't need a ring
+// Targets focused by script (skip link target, page reset) don't need a ring
 [tabindex='-1']:focus {
   outline: none;
 }
