@@ -1,4 +1,4 @@
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { Wordmark } from "./Wordmark";
 import { sitemap }  from "../content/sitemap";
 import styles from "./Sidebar.module.scss";
@@ -15,14 +15,12 @@ const sections = [
  * Compresses to a non-fixed header in mobile viewports
  */
 export const Sidebar = () => {
-  const isHome = useLocation().pathname === '/';
-  
   return (
     <div className={styles.sidebar}>
       <header>
         <Link to="/" className={styles.wordmark} aria-label={`${sitemap.name}, home`}>
           <Wordmark variant="stacked" className={styles.desktop} />
-          <Wordmark variant={isHome ? 'twoLine' : 'oneLine'} className={styles.mobile} />
+          <Wordmark variant="oneLine" className={styles.mobile} />
         </Link>
         <nav className={styles.nav} aria-label="Main">
           <ul className={styles.links}>

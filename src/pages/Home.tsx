@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
+import { Meta } from '../components/Meta';
 import { roles } from '../content/experience';
+import { sitemap } from '../content/sitemap';
 import { projects } from '../content/work';
 import { posts } from '../content/writing';
 import styles from './Home.module.scss';
@@ -7,6 +9,7 @@ import styles from './Home.module.scss';
 /** Intro, a few projects, the role history and the latest posts. */
 export const Home = () => (
   <>
+    <Meta description={sitemap.description} />
     <h1>TODO: Headline</h1>
     <p className="lede">TODO: subhead/summary</p>
 

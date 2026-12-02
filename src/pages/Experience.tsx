@@ -1,5 +1,6 @@
 import { EntryList } from '../components/EntryList';
 import { Mdx, type MdxModule } from '../components/Mdx';
+import { Meta } from '../components/Meta';
 import { MetaRow } from '../components/MetaRow';
 import { roles } from '../content/experience';
 
@@ -11,6 +12,7 @@ export const Experience = () => {
 
   return (
     <article>
+      <Meta title={current.company} description={current.summary} />
       <p className="breadcrumb">Experience / {current.company}</p>
       <h1>{current.company}</h1>
       <p className="lede">{current.summary}</p>

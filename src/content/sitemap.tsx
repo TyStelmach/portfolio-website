@@ -3,6 +3,8 @@
  */
 export const sitemap = {
   name: 'Ty Stelmach',
+  description:
+    'Full-stack developer moving into DevOps at HubSpot. I work on deployments, developer enablement and the infrastructure behind them.',
   email: 'fake@fake.com',
   github: '#TODO-github',
   linkedin: '#TODO-linkedin',

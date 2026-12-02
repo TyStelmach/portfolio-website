@@ -1,9 +1,12 @@
+import { Meta } from '../components/Meta';
 import { resume } from '../content/resume';
+import { sitemap } from '../content/sitemap';
 import styles from './Resume.module.scss';
 
 /** HTML résumé from `resume.ts`, with the PDF for download. Prints on one page without the sidebar. */
 export const Resume = () => (
   <article>
+    <Meta title="Résumé" description={`Résumé of ${sitemap.name}.`} />
     <h1>Résumé</h1>
     <div className={styles.bar}>
       <span>Updated {resume.updated} · 1 page</span>
