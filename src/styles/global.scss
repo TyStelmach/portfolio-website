@@ -1,0 +1,69 @@
+:root {
+  --ink: #111111;
+  --muted: #767676;
+  --body-2: #555555;
+  --rule: #e5e5e5;
+  --red: #aa0000;
+  --red-tint: rgba(170, 0, 0, 0.12);
+  --code-bg: #f8f7f4;
+  --inline-code-bg: #f3f2ef;
+  --page: #ffffff;
+
+  --sans: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+}
+
+a {
+  color: var(--red);
+  text-decoration: underline 1px;
+  text-underline-offset: 3px;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--page);
+}
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
