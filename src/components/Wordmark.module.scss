@@ -1,0 +1,17 @@
+.back {
+  fill: var(--red);
+  transform: translate(3px, 3px);
+  transition: transform 150ms;
+}
+
+.front {
+  fill: var(--page);
+  stroke: var(--ink);
+  stroke-width: 1.2px;
+}
+
+@media (hover: hover) {
+  a:hover .back {
+    transform: translate(5px, 5px);
+  }
+}

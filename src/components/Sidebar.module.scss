@@ -19,9 +19,20 @@
 }
 
 .wordmark {
-  font-weight: 600;
-  color: var(--ink);
-  text-decoration: none;
+  display: inline-block;
+  line-height: 0;
+}
+
+.desktop {
+  @media (width < $mobile) {
+    display: none;
+  }
+}
+
+.mobile {
+  @media (width >= $mobile) {
+    display: none;
+  }
 }
 
 .nav,
