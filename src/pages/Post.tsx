@@ -1,10 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
+import { Mdx, type MdxModule } from '../components/Mdx';
 import { MetaRow } from '../components/MetaRow';
 import { PrevNext } from '../components/PrevNext';
 import { posts } from '../content/writing';
 import { NotFound } from './NotFound';
 
-/** One post. Header comes from `writing.ts`; the body arrives with MDX in step 5. */
+const bodies = import.meta.glob<MdxModule>('../content/posts/*.mdx');
+
+/** One post. Header comes from `writing.ts`; the body is `posts/<slug>.mdx`. */
 export const Post = () => {
   const { slug } = useParams();
   const index = posts.findIndex((post) => post.slug === slug);
@@ -27,7 +30,7 @@ export const Post = () => {
           ['Reading time', post.readTime],
         ]}
       />
-      <p>TODO: post body</p>
+      <Mdx load={bodies[`../content/posts/${post.slug}.mdx`]} />
       <PrevNext
         prev={prev && { to: `/writing/${prev.slug}`, title: prev.title }}
         next={next && { to: `/writing/${next.slug}`, title: next.title }}

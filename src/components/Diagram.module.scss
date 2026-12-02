@@ -1,0 +1,26 @@
+@use '../styles/breakpoints' as *;
+
+.diagram {
+  border: 1.2px solid var(--ink);
+  background: var(--code-bg);
+
+  pre {
+    margin: 0;
+    padding: 8px 12px;
+    overflow-x: auto;
+    // JetBrains Mono ships without box-drawing characters; system monospace fonts have them
+    font: 400 var(--text-sm)/1.2 ui-monospace, Menlo, Consolas, monospace;
+  }
+}
+
+.wide {
+  @media (width < $mobile) {
+    display: none;
+  }
+}
+
+.narrow {
+  @media (width >= $mobile) {
+    display: none;
+  }
+}

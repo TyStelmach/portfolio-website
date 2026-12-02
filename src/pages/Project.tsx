@@ -1,10 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
+import { Mdx, type MdxModule } from '../components/Mdx';
 import { MetaRow } from '../components/MetaRow';
 import { PrevNext } from '../components/PrevNext';
 import { projects } from '../content/work';
 import { NotFound } from './NotFound';
 
-/** One project. Header and meta come from `work.ts`; the write-up arrives with MDX in step 5. */
+const bodies = import.meta.glob<MdxModule>('../content/projects/*.mdx');
+
+/** One project. Header and meta come from `work.ts`; the write-up is `projects/<slug>.mdx`. */
 export const Project = () => {
   const { slug } = useParams();
   const index = projects.findIndex((project) => project.slug === slug);
@@ -28,7 +31,7 @@ export const Project = () => {
           ['Stack', project.stack],
         ]}
       />
-      <p>TODO: write-up with Overview, Approach and Notes</p>
+      <Mdx load={bodies[`../content/projects/${project.slug}.mdx`]} />
       <PrevNext
         prev={prev && { to: `/work/${prev.slug}`, title: prev.title }}
         next={next && { to: `/work/${next.slug}`, title: next.title }}

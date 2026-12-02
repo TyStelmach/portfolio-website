@@ -1,8 +1,11 @@
 import { EntryList } from '../components/EntryList';
+import { Mdx, type MdxModule } from '../components/Mdx';
 import { MetaRow } from '../components/MetaRow';
 import { roles } from '../content/experience';
 
-/** The current role in detail, then earlier roles. The write-up arrives with MDX in step 5. */
+const bodies = import.meta.glob<MdxModule>('../content/roles/hubspot.mdx');
+
+/** The current role in detail, then earlier roles. The write-up is `roles/hubspot.mdx`. */
 export const Experience = () => {
   const [current, ...earlier] = roles;
 
@@ -18,7 +21,7 @@ export const Experience = () => {
           ['Years', `${current.start}–${current.end}`],
         ]}
       />
-      <p>TODO: write-up by area</p>
+      <Mdx load={bodies['../content/roles/hubspot.mdx']} />
 
       <section className="section" aria-labelledby="earlier">
         <h2 id="earlier">Earlier</h2>
