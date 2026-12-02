@@ -1,6 +1,6 @@
 .back {
   fill: var(--red);
-  transform: translate(3px, 3px);
+  transform: translate(var(--offset, 3px), var(--offset, 3px));
   transition: transform 150ms;
 }
 
@@ -12,6 +12,6 @@
 
 @media (hover: hover) {
   a:hover .back {
-    transform: translate(5px, 5px);
+    --offset: 5px;
   }
 }

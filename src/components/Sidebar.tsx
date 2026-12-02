@@ -34,7 +34,7 @@ export const Sidebar = () => {
           </ul>
         </nav>
         <div className={styles.contact}>
-          <p className={styles.label} id="contact-label">
+          <p className="label" id="contact-label">
             Contact
           </p>
           <ul className={styles.links} aria-labelledby="contact-label">

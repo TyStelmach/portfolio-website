@@ -16,6 +16,10 @@
   @media (width < $mobile) {
     display: contents;
   }
+
+  @media print {
+    display: none;
+  }
 }
 
 .wordmark {
@@ -48,7 +52,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font: 400 12.5px/24px var(--mono);
+  font: 400 var(--text-sm)/24px var(--mono);
 
   @media (width < $mobile) {
     display: flex;
@@ -82,16 +86,14 @@
   }
 }
 
-.label {
-  margin: 0 0 4px;
-  font: 400 11px/1.6 var(--mono);
-  color: var(--muted);
+.contact .links {
+  font: 400 var(--text-md)/24px var(--sans);
 }
 
 .copyright {
   margin-top: auto;
   padding-top: 24px;
-  font: 400 11px/1.6 var(--mono);
+  font: 400 var(--text-xs)/1.6 var(--mono);
   color: var(--muted);
 
   p {

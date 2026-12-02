@@ -1,0 +1,45 @@
+.projects,
+.roles {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects {
+  gap: 12px;
+}
+
+.roles {
+  gap: 4px;
+}
+
+.role {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.note {
+  font: 400 var(--text-xs)/1.6 var(--mono);
+  color: var(--muted);
+}
+
+.summary {
+  margin: 0;
+  color: var(--body-2);
+}
+
+.date {
+  margin: 4px 0 0;
+  font: 400 var(--text-xs)/1.6 var(--mono);
+}
+
+.more {
+  margin: 20px 0 0;
+}
