@@ -1,0 +1,96 @@
+@use '../styles/breakpoints' as *;
+
+.sidebar {
+  position: sticky;
+  top: 24px;
+  height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+
+  @media (max-height: 600px) {
+    position: static;
+    height: auto;
+  }
+
+  // Mobile: drop this box so the header and copyright become layout rows
+  @media (width < $mobile) {
+    display: contents;
+  }
+}
+
+.wordmark {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav,
+.contact {
+  margin-top: 24px;
+
+  @media (width < $mobile) {
+    margin-top: 16px;
+  }
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 12.5px/24px var(--mono);
+
+  @media (width < $mobile) {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+  }
+
+  a {
+    display: inline-block;
+  }
+
+  a[aria-current='page'] {
+    color: var(--red);
+
+    &::before {
+      content: '› ' / '';
+    }
+  }
+}
+
+.nav a:not([aria-current='page']) {
+  color: var(--ink);
+}
+
+.nav a {
+  text-decoration: none;
+
+  @media (width < $mobile) {
+    text-decoration: underline 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+.label {
+  margin: 0 0 4px;
+  font: 400 11px/1.6 var(--mono);
+  color: var(--muted);
+}
+
+.copyright {
+  margin-top: auto;
+  padding-top: 24px;
+  font: 400 11px/1.6 var(--mono);
+  color: var(--muted);
+
+  p {
+    margin: 0;
+  }
+
+  // Mobile: last row of the page, under a rule
+  @media (width < $mobile) {
+    order: 1;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+}
